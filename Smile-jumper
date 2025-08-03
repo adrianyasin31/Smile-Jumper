@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click the Face!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #f0f4ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #game {
+      position: relative;
+      width: 100vw;
+      height: 70vh;
+      background-color: #e0eaff;
+      border: 2px solid #333;
+      overflow: hidden;
+    }
+
+    #face {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      cursor: pointer;
+      transition: top 0.2s, left 0.2s;
+    }
+
+    #score, #timer {
+      font-size: 20px;
+      margin: 5px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎯 Click the Face!</h1>
+  <div id="score">Score: 0</div>
+  <div id="timer">Time: 30</div>
+
+  <div id="game">
+    <img id="face" src="face.png" style="display: none;" />
+  </div>
+
+  <button onclick="startGame()">Start Game</button>
+
+  <script>
+    const face = document.getElementById('face');
+    const scoreDisplay = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+    const gameArea = document.getElementById('game');
+
+    let score = 0;
+    let time = 30;
+    let gameInterval;
+    let countdown;
+
+    function getRandomPosition() {
+      const gameWidth = gameArea.clientWidth - 80;
+      const gameHeight = gameArea.clientHeight - 80;
+      const x = Math.floor(Math.random() * gameWidth);
+      const y = Math.floor(Math.random() * gameHeight);
+      return { x, y };
+    }
+
+    function moveFace() {
+      const pos = getRandomPosition();
+      face.style.left = pos.x + 'px';
+      face.style.top = pos.y + 'px';
+      face.style.display = 'block';
+    }
+
+    face.onclick = () => {
+      score++;
+      scoreDisplay.textContent = "Score: " + score;
+      moveFace();
+    };
+
+    function startGame() {
+      score = 0;
+      time = 30;
+      scoreDisplay.textContent = "Score: 0";
+      timerDisplay.textContent = "Time: 30";
+      moveFace();
+
+      gameInterval = setInterval(moveFace, 800);
+
+      countdown = setInterval(() => {
+        time--;
+        timerDisplay.textContent = "Time: " + time;
+        if (time <= 0) {
+          clearInterval(gameInterval);
+          clearInterval(countdown);
+          face.style.display = 'none';
+          alert("Game Over! Your score is: " + score);
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>
